@@ -1,0 +1,82 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --empty-cell: #e2e8f0;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+  --empty-cell: #263244;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #f8f9fb;
+}
+
+html.dark {
+  background: #0f172a;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+@keyframes complete-pop {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35);
+  }
+  45% {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 12px rgba(16, 185, 129, 0.08);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.complete-pop {
+  animation: complete-pop 620ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.complete-pop::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 999px;
+  border: 2px solid rgba(16, 185, 129, 0.32);
+  animation: complete-pop 620ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.modal-rise {
+  animation: modal-rise 180ms ease-out;
+}
